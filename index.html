@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregnancy Drug Contraindication CDS</title>
+  <meta http-equiv="refresh" content="0; url=cds.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cds.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section id="auth-screen" class="auth-screen">
+      <div class="brand-panel">
+        <p class="eyebrow">Integrated EHR</p>
+        <h1>Patient, Nurse, Doctor, and Lab Workspaces in One Record System</h1>
+        <p class="lead">
+          Register each user once with an ID, password, and role. All interfaces write into the same patient chart, and doctors can export the collected record as CSV.
+        </p>
+        <div class="info-cards">
+          <article>
+            <h3>Patient Portal</h3>
+            <p>Demographics, complaints, history, allergies, medications, lifestyle, and review updates.</p>
+          </article>
+          <article>
+            <h3>Clinical Team</h3>
+            <p>Nurse intake, doctor notes, investigations, interpretations, prescriptions, and lab results.</p>
+          </article>
+          <article>
+            <h3>Shared Record</h3>
+            <p>All data is stored as one EHR per patient and shown back across interfaces when requested.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-card">
+          <h2>Register User</h2>
+          <form id="register-form" class="stack-form">
+            <label for="register-name">Full Name</label>
+            <input id="register-name" name="name" type="text" placeholder="e.g. Dr Ada Mensah" required>
+
+            <label for="register-id">User ID</label>
+            <input id="register-id" name="userId" type="text" placeholder="Create a unique ID" required>
+
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password" type="password" placeholder="Create a password" required>
+
+            <label for="register-role">Role</label>
+            <select id="register-role" name="role" required>
+              <option value="patient">Patient</option>
+              <option value="nurse">Nurse / Assistant</option>
+              <option value="doctor">Doctor</option>
+              <option value="lab">Laboratory</option>
+            </select>
+
+            <label for="register-patient-link">Linked Patient ID</label>
+            <input id="register-patient-link" name="patientId" type="text" placeholder="Required for patient users, optional otherwise">
+
+            <button type="submit">Register Once</button>
+          </form>
+        </div>
+
+        <div class="auth-card">
+          <h2>Login</h2>
+          <form id="login-form" class="stack-form">
+            <label for="login-id">User ID</label>
+            <input id="login-id" name="userId" type="text" placeholder="Enter your user ID" required>
+
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Enter your password" required>
+
+            <button type="submit">Login to Workspace</button>
+          </form>
+        </div>
+
+        <div class="message-card">
+          <h3>System Message</h3>
+          <p id="auth-message">Register a user or log in to begin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace-screen" class="workspace-screen hidden">
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">EHR Workspace</p>
+          <h2 id="workspace-title">Dashboard</h2>
+          <p id="workspace-subtitle" class="workspace-copy">Role-based access to the patient chart.</p>
+        </div>
+        <div class="workspace-actions">
+          <div class="user-chip">
+            <span id="current-user-label">No active user</span>
+          </div>
+          <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+        </div>
+      </header>
+
+      <div class="toolbar panel">
+        <div class="toolbar-grid">
+          <div>
+            <label for="active-patient-id">Active Patient ID</label>
+            <input id="active-patient-id" type="text" placeholder="Enter patient ID">
+          </div>
+          <div>
+            <label for="active-patient-name">Patient Full Name</label>
+            <input id="active-patient-name" type="text" placeholder="Used when creating a new chart">
+          </div>
+          <div class="toolbar-buttons">
+            <button id="load-patient-btn" type="button">Load or Create Chart</button>
+            <button id="show-record-btn" type="button" class="ghost-btn">Show Current Record</button>
+          </div>
+        </div>
+        <p id="workspace-message" class="workspace-message">Choose a patient chart to begin charting.</p>
+      </div>
+
+      <main class="workspace-grid">
+        <aside class="summary-sidebar panel">
+          <h3>Chart Snapshot</h3>
+          <div id="snapshot-panel" class="snapshot-panel">
+            <p>No patient chart selected.</p>
+          </div>
+        </aside>
+
+        <section class="content-panel panel">
+          <div id="patient-view" class="role-view hidden">
+            <h3>Patient Interface</h3>
+            <form id="patient-form" class="role-form">
+              <div class="form-section">
+                <h4>Demographics</h4>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="patient-full-name">Full Name</label>
+                    <input id="patient-full-name" name="fullName" type="text">
+                  </div>
+                  <div>
+                    <label for="patient-dob">Date of Birth</label>
+                    <input id="patient-dob" name="dob" type="date">
+                  </div>
+                  <div>
+                    <label for="patient-sex">Sex</label>
+                    <select id="patient-sex" name="sex">
+                      <option value="">Select</option>
+                      <option>Female</option>
+                      <option>Male</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="patient-phone">Phone</label>
+                    <input id="patient-phone" name="phone" type="text">
+                  </div>
+                  <div>
+                    <label for="patient-email">Email</label>
+                    <input id="patient-email" name="email" type="email">
+                  </div>
+                  <div>
+                    <label for="patient-address">Address</label>
+                    <input id="patient-address" name="address" type="text">
+                  </div>
+                  <div>
+                    <label for="patient-emergency">Emergency Contact</label>
+                    <input id="patient-emergency" name="emergencyContact" type="text">
+                  </div>
+                  <div>
+                    <label for="patient-insurance">Insurance / Coverage</label>
+                    <input id="patient-insurance" name="insurance" type="text">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h4>History and Symptoms</h4>
+                <label for="patient-complaint">Chief Complaint</label>
+                <textarea id="patient-complaint" name="chiefComplaint" rows="3"></textarea>
+
+                <label for="patient-history">History of Present Illness</label>
+                <textarea id="patient-history" name="historyPresentIllness" rows="4"></textarea>
+
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="patient-allergies">Allergies</label>
+                    <textarea id="patient-allergies" name="allergies" rows="3"></textarea>
+                  </div>
+                  <div>
+                    <label for="patient-medications">Current Medications</label>
+                    <textarea id="patient-medications" name="medications" rows="3"></textarea>
+                  </div>
+                  <div>
+                    <label for="patient-past-history">Past Medical / Surgical History</label>
+                    <textarea id="patient-past-history" name="pastHistory" rows="3"></textarea>
+                  </div>
+                  <div>
+                    <label for="patient-family-history">Family / Social History</label>
+                    <textarea id="patient-family-history" name="familySocialHistory" rows="3"></textarea>
+                  </div>
+                </div>
+
+                <label for="patient-review">Review of Symptoms / Patient Update</label>
+                <textarea id="patient-review" name="reviewOfSymptoms" rows="4"></textarea>
+              </div>
+
+              <button type="submit">Save Patient Data</button>
+            </form>
+          </div>
+
+          <div id="nurse-view" class="role-view hidden">
+            <h3>Nurse / Assistant Interface</h3>
+            <form id="nurse-form" class="role-form">
+              <div class="form-section">
+                <h4>History Taking</h4>
+                <label for="nurse-visit-reason">Reason for Visit</label>
+                <textarea id="nurse-visit-reason" name="reasonForVisit" rows="3"></textarea>
+
+                <label for="nurse-triage-note">Triage / Intake Note</label>
+                <textarea id="nurse-triage-note" name="triageNote" rows="4"></textarea>
+
+                <div class="form-grid three-col">
+                  <div>
+                    <label for="nurse-bp">Blood Pressure</label>
+                    <input id="nurse-bp" name="bp" type="text" placeholder="e.g. 128/84 mmHg">
+                  </div>
+                  <div>
+                    <label for="nurse-hr">Heart Rate</label>
+                    <input id="nurse-hr" name="hr" type="text" placeholder="e.g. 82 bpm">
+                  </div>
+                  <div>
+                    <label for="nurse-temp">Temperature</label>
+                    <input id="nurse-temp" name="temp" type="text" placeholder="e.g. 37.1 C">
+                  </div>
+                  <div>
+                    <label for="nurse-rr">Respiratory Rate</label>
+                    <input id="nurse-rr" name="rr" type="text" placeholder="e.g. 18 breaths/min">
+                  </div>
+                  <div>
+                    <label for="nurse-spo2">SpO2</label>
+                    <input id="nurse-spo2" name="spo2" type="text" placeholder="e.g. 98%">
+                  </div>
+                  <div>
+                    <label for="nurse-bmi">Weight / BMI</label>
+                    <input id="nurse-bmi" name="weightBmi" type="text" placeholder="e.g. 74 kg / BMI 25.1">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h4>Additional Intake</h4>
+                <label for="nurse-observations">Nursing Observations</label>
+                <textarea id="nurse-observations" name="observations" rows="4"></textarea>
+
+                <label for="nurse-flags">Risk Flags / Escalation Notes</label>
+                <textarea id="nurse-flags" name="flags" rows="3"></textarea>
+              </div>
+
+              <button type="submit">Save Nurse Data</button>
+            </form>
+          </div>
+
+          <div id="doctor-view" class="role-view hidden">
+            <h3>Doctor Interface</h3>
+            <form id="doctor-form" class="role-form">
+              <div class="form-section">
+                <h4>Clinical Note and Findings</h4>
+                <label for="doctor-observations">Observations and Findings</label>
+                <textarea id="doctor-observations" name="observations" rows="4"></textarea>
+
+                <label for="doctor-clinical-note">Clinical Note</label>
+                <textarea id="doctor-clinical-note" name="clinicalNote" rows="5"></textarea>
+
+                <label for="doctor-diagnosis">Assessment / Diagnosis</label>
+                <textarea id="doctor-diagnosis" name="diagnosis" rows="3"></textarea>
+              </div>
+
+              <div class="form-section">
+                <h4>Investigations and Interpretation</h4>
+                <label for="doctor-investigations">Requested Investigations</label>
+                <textarea id="doctor-investigations" name="investigations" rows="4"></textarea>
+
+                <label for="doctor-findings">Investigation Findings</label>
+                <textarea id="doctor-findings" name="investigationFindings" rows="4"></textarea>
+
+                <label for="doctor-interpretation">Interpretation</label>
+                <textarea id="doctor-interpretation" name="interpretation" rows="4"></textarea>
+              </div>
+
+              <div class="form-section">
+                <h4>Plan and Prescription</h4>
+                <label for="doctor-plan">Management Plan</label>
+                <textarea id="doctor-plan" name="plan" rows="4"></textarea>
+
+                <label for="doctor-prescription">Prescription</label>
+                <textarea id="doctor-prescription" name="prescription" rows="4"></textarea>
+
+                <label for="doctor-follow-up">Follow-up Instructions</label>
+                <textarea id="doctor-follow-up" name="followUp" rows="3"></textarea>
+              </div>
+
+              <div class="action-row">
+                <button type="submit">Save Doctor Note</button>
+                <button id="export-csv-btn" type="button" class="ghost-btn">Download CSV</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="lab-view" class="role-view hidden">
+            <h3>Laboratory Interface</h3>
+            <form id="lab-form" class="role-form">
+              <div class="form-section">
+                <h4>Test Entry</h4>
+                <div class="form-grid two-col">
+                  <div>
+                    <label for="lab-test-name">Test Name</label>
+                    <input id="lab-test-name" name="testName" type="text" placeholder="e.g. Full Blood Count">
+                  </div>
+                  <div>
+                    <label for="lab-test-date">Test Date</label>
+                    <input id="lab-test-date" name="testDate" type="date">
+                  </div>
+                </div>
+
+                <label for="lab-result">Result</label>
+                <textarea id="lab-result" name="result" rows="4"></textarea>
+
+                <label for="lab-reference">Reference Range / Unit</label>
+                <textarea id="lab-reference" name="referenceRange" rows="2"></textarea>
+
+                <label for="lab-interpretation">Lab Interpretation / Comment</label>
+                <textarea id="lab-interpretation" name="interpretation" rows="3"></textarea>
+              </div>
+
+              <button type="submit">Add Lab Result</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <section class="record-panel panel">
+        <div class="record-head">
+          <h3>Current EHR Record</h3>
+          <button id="refresh-record-btn" type="button" class="ghost-btn">Refresh View</button>
+        </div>
+        <pre id="record-output" class="record-output">No record loaded.</pre>
+      </section>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

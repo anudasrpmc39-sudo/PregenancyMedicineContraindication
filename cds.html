@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregnancy Drug Contraindication CDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cds.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">Clinical Decision Support</p>
+        <h1>Drug contraindication screening during pregnancy</h1>
+        <p class="lead">
+          Search the extracted chart, paste a medication list, and review which drugs are contraindicated for the selected pregnancy phase.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <article>
+          <span id="dataset-count">0</span>
+          <p>drug entries in the local knowledge base</p>
+        </article>
+        <article>
+          <span>PDF</span>
+          <p>column 1 used for drug names and column 3 used for the trimester or pregnancy phase where use is contraindicated</p>
+        </article>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel checker-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Medication Check</p>
+            <h2>Screen a patient medication list</h2>
+          </div>
+        </div>
+
+        <form id="screen-form" class="stack-form">
+          <div class="field-grid">
+            <label class="field">
+              <span>Pregnancy phase</span>
+              <select id="phase-select" required>
+                <option value="all">Any phase</option>
+                <option value="first">1st trimester / early pregnancy</option>
+                <option value="second">2nd trimester</option>
+                <option value="third">3rd trimester / late pregnancy</option>
+                <option value="term">At term</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Quick search</span>
+              <input id="search-input" type="search" placeholder="Search generic, brand, category, or trimester">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Medication list</span>
+            <textarea id="medication-input" rows="8" placeholder="Enter one drug per line, or separate names with commas. Example:&#10;warfarin&#10;ibuprofen&#10;isotretinoin"></textarea>
+          </label>
+
+          <div class="action-row">
+            <button type="submit">Run CDS Check</button>
+            <button id="load-sample-btn" class="ghost-btn" type="button">Load Sample</button>
+          </div>
+        </form>
+
+        <div id="summary-cards" class="summary-cards"></div>
+        <div id="screen-results" class="results-grid"></div>
+      </section>
+
+      <aside class="panel insight-panel">
+        <p class="eyebrow">How It Works</p>
+        <h2>Normalized trimester logic</h2>
+        <ul class="plain-list">
+          <li><strong>All</strong> means contraindicated throughout pregnancy.</li>
+          <li><strong>1st trimester / early pregnancy</strong> includes explicit 1st trimester and early pregnancy entries.</li>
+          <li><strong>3rd trimester / late pregnancy</strong> includes late pregnancy warnings such as 30 weeks and beyond.</li>
+          <li><strong>At term</strong> captures term-only warnings such as 38 to 42 weeks.</li>
+          <li><strong>Risk advisory</strong> marks entries where the chart warns of embryo-fetal toxicity without naming a trimester.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <section class="panel table-panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Knowledge Base</p>
+          <h2>Extracted contraindicated drugs</h2>
+        </div>
+        <p id="table-status" class="table-status"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Generic / Group</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Contraindicated Trimester</th>
+              <th>Phase Tag</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="cds.js"></script>
+</body>
+</html>
